@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Hospital Juárez</title>
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  </head>
+
+  <body class="h-screen w-screen flex items-center justify-center font-[Poppins]">
+    <!-- Fondo -->
+    <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('fondito5.png')"></div>
+
+    <!-- Contenedor del formulario -->
+    <div class="Formulario relative z-10 bg-white shadow-lg rounded-lg p-6 w-80 space-y-4">
+      <h2 class="text-center text-xl font-bold">Bienvenido al hospital Juárez</h2>
+
+      <!-- Paciente -->
+      <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+        <input type="text" placeholder="Paciente" class="flex-1 border-none outline-none text-sm" />
+        <i class="fa-solid fa-user text-gray-400 text-lg"></i>
+      </div>
+      
+      <!-- Fecha -->
+      <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+        <input type="date" class="flex-1 border-none outline-none text-sm" />
+        <i class="fa-solid fa-calendar-days text-gray-400 text-lg"></i>
+      </div>
+
+      <!-- Hora -->
+      <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+        <input type="time" class="flex-1 border-none outline-none text-sm" />
+        <i class="fa-solid fa-clock text-gray-400 text-lg"></i>
+      </div>
+
+      <!-- Teléfono -->
+      <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+        <input type="tel" placeholder="Teléfono" class="flex-1 border-none outline-none text-sm" />
+        <i class="fa-solid fa-phone text-gray-400 text-lg"></i>
+      </div>
+
+      <!-- Botón que redirige -->
+      <div class="text-center">
+        <a href="Dolencias.html"
+           class="block p-2 bg-[#E0F7FA] rounded-md font-bold hover:bg-blue-200">
+          Agendar
+        </a>
+      </div>
+    </div>
+  </body>
+</html>

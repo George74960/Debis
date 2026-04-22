@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Hospital Juárez</title>
+        <!-- Tailwind -->
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script>
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        colors: {
+                            fachada: "#d9c7a3",
+                            madera: "#c4a484",
+                            planta: "#4a7c59",
+                            estructura: "#2f2f2f",
+                            cielo: "#93c5fd", // Azul cielo
+                            azul: "#1e3a8a", // Azul fuerte
+                            verdeClaro: "#a7f3d0"
+                        }
+                    }
+                }
+            };
+        </script>
+        <!-- Google Fonts -->
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+        <!-- Font Awesome -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+        <style>
+            body {
+                font-family: "Poppins", sans-serif;
+            }
+        </style>
+    </head>
+<body class="bg-cielo text-white overflow-y-auto scroll-smooth">       
+<!-- NAVBAR -->
+<nav class="flex justify-between items-center px-10 py-6 bg-estructura fixed w-full top-0 z-50">
+  <a href="#" class="text-2xl font-bold text-cielo">Hospital Juarez</a>
+
+  <div class="flex gap-6 text-cielo">
+    <button class="menu-item" data-seccion="datos">Datos</button>
+    <button class="menu-item" data-seccion="servicios">Servicios</button>
+    <button class="menu-item" data-seccion="trabajo">¿Búsqueda de trabajo?</button>
+    <button class="menu-item" data-seccion="denuncia">Denuncia</button>
+    <button class="menu-item" data-seccion="contacto">Contacto</button>
+  </div>
+</nav>
+
+<!-- MODAL -->
+<div id="modal" class="fixed inset-0 bg-black/50 hidden items-center justify-center z-50">
+  <div class="bg-white w-full max-w-xl p-6 rounded-xl shadow-lg relative">
+
+    <button id="cerrarModal" class="absolute top-2 right-3 text-gray-500 text-xl">✖</button>
+
+    <h2 id="modal-titulo" class="text-2xl font-bold mb-4 text-azul"></h2>
+    <p id="modal-contenido" class="text-gray-700 leading-relaxed"></p>
+
+  </div>
+</div>
+
+<!-- SCRIPT MENU-->
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+  const botones = document.querySelectorAll('.menu-item');
+  const modal = document.getElementById('modal');
+  const titulo = document.getElementById('modal-titulo');
+  const contenido = document.getElementById('modal-contenido');
+  const cerrar = document.getElementById('cerrarModal');
+
+  const info = {
+    datos: {
+      titulo: "Gestión de Datos",
+      texto: "Administra de manera eficiente la información de pacientes, historiales clínicos y registros médicos, garantizando confidencialidad y precisión en cada proceso."
+    },
+    servicios: {
+      titulo: "Servicios Médicos",
+      texto: "Ofrecemos atención integral que incluye consultas generales, especialidades, urgencias, laboratorio clínico y servicios hospitalarios de alta calidad."
+    },
+    trabajo: {
+      titulo: "Oportunidades Laborales",
+      texto: "Forma parte de nuestro equipo profesional. Consulta vacantes disponibles y desarrolla tu carrera en un entorno médico de alto nivel."
+    },
+    denuncia: {
+      titulo: "Canal de Denuncias",
+      texto: "Ponemos a tu disposición un sistema seguro y confidencial para reportar cualquier irregularidad dentro de la institución."
+    },
+    contacto: {
+      titulo: "Contacto",
+      texto: "Comunícate con nuestro equipo para resolver dudas, solicitar información o recibir asistencia personalizada Tel: (55) 1234-5678 | Email: contacto@hospitaljuarez.mx."
+    }
+  };
+
+  botones.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const seccion = btn.dataset.seccion;
+
+      titulo.textContent = info[seccion].titulo;
+      contenido.textContent = info[seccion].texto;
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+  });
+
+  cerrar.addEventListener('click', () => {
+    modal.classList.add('hidden');
+  });
+
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.classList.add('hidden');
+    }
+  });
+
+});
+</script>
+        <!-- Sección 1: Hero -->
+        <section
+            class="relative min-h-screen bg-cover bg-center"
+            style="background-image: url(&quot;hospitalito.png&quot;)">
+            <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+            <div class="relative flex flex-col items-center justify-center text-center min-h-screen">
+                <h1 class="text-5xl md:text-6xl font-bold mb-4 text-cielo">Hospital Juarez</h1>
+                <h3 class="text-xl md:text-2xl mb-6 text-cielo">Especialidades</h3>
+                <a
+    href="#cita"
+                    class="bg-cielo hover:bg-blue-300 text-azul font-semibold px-6 py-3 rounded-lg transition">
+                    ¿Quiere Agendar una cita?
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección 2: Servicios -->
+        <section id="servicios" class="container mx-auto py-16 bg-cielo text-azul">
+    <h3 class="text-3xl font-semibold text-center mb-10">Nuestros Servicios</h3>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 px-6">
+
+        <!-- Emergencias -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-red-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966484.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Emergencias 24/7</h4>
+            <p class="mt-2 text-gray-600">Atención inmediata los 365 días del año.</p>
+        </div>
+
+        <!-- Consultas -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-blue-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966480.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Consultas Médicas</h4>
+            <p class="mt-2 text-gray-600">Especialistas en todas las áreas de la salud.</p>
+        </div>
+
+        <!-- Laboratorio -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-green-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966489.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Laboratorio Clínico</h4>
+            <p class="mt-2 text-gray-600">Resultados rápidos y confiables.</p>
+        </div>
+
+        <!-- Nuevo: Radiología -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-purple-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966493.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Radiología</h4>
+            <p class="mt-2 text-gray-600">Rayos X, ultrasonido y diagnóstico por imagen.</p>
+        </div>
+
+        <!-- Nuevo: Cirugías -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-yellow-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966497.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Cirugías</h4>
+            <p class="mt-2 text-gray-600">Procedimientos seguros con especialistas certificados.</p>
+        </div>
+
+        <!-- Nuevo: Hospitalización -->
+        <div class="bg-white rounded-2xl p-6 text-center shadow-lg hover:shadow-2xl transform hover:-translate-y-2 transition duration-300 border-t-4 border-cyan-400">
+            <img src="https://cdn-icons-png.flaticon.com/512/2966/2966488.png" class="mx-auto w-16 mb-4" />
+            <h4 class="text-xl font-bold">Hospitalización</h4>
+            <p class="mt-2 text-gray-600">Habitaciones cómodas y atención continua.</p>
+        </div>
+
+    </div>
+</section>
+
+       <section class="bg-cielo text-azul py-16 px-6">
+    <div class="max-w-4xl mx-auto text-center">
+
+        <h2 class="text-4xl font-bold mb-8">Sobre nosotros</h2>
+
+        <div class="bg-white/70 backdrop-blur-md rounded-2xl shadow-lg p-8 border border-white/40">
+            <p class="text-gray-700 text-justify leading-relaxed text-lg">
+                En el Hospital Juárez nos dedicamos a brindar atención médica integral con un enfoque humano y profesional.
+                Contamos con especialistas altamente capacitados, tecnología avanzada y un compromiso constante con la salud
+                y el bienestar de nuestros pacientes. Nuestro objetivo es ofrecer un servicio de calidad que inspire confianza
+                y tranquilidad en cada visita.
+            </p>
+        </div>
+
+    </div>
+            <!-- Botón llamativo para visualizar doctores -->
+            <div class="text-center mt-10">
+                <a
+                    href="Especialistas.html"
+                    class="inline-block bg-gradient-to-r from-azul to-cielo text-white font-bold text-lg px-8 py-4 rounded-full shadow-lg transform hover:scale-105 hover:from-blue-900 hover:to-blue-400 transition duration-300">
+                    👨‍⚕️ Conoce a nuestros doctores
+                </a>
+            </div>
+        </section>
+
+        <!-- Sección 4: Formulario -->
+       <form id="formulario">
+<section id="cita"
+class="relative min-h-screen bg-cover bg-center"
+style="background-image: url('fondito5.png')">
+
+<div class="absolute inset-0 bg-black bg-opacity-40"></div>
+
+<div class="relative flex items-center justify-center min-h-screen">
+    <div class="bg-white shadow-lg rounded-lg p-6 w-80 space-y-4">
+
+        <h2 class="text-center text-xl font-bold text-azul">Agenda tu cita</h2>
+        
+        <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+            <input name="paciente" type="text" placeholder="Paciente" required class="flex-1 border-none outline-none text-sm text-black" />
+        </div>
+        
+        <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+            <input name="fecha" type="date" required class="flex-1 border-none outline-none text-sm text-black" />
+        </div>
+        
+        <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+            <input name="hora" type="time" required class="flex-1 border-none outline-none text-sm text-black" />
+        </div>
+        
+        <div class="flex items-center gap-2 border border-gray-300 rounded-md p-2">
+            <input name="telefono" type="tel" placeholder="Teléfono" required class="flex-1 border-none outline-none text-sm text-black" />
+        </div>
+        
+        <div class="text-center">
+            <button type="submit"
+                class="block w-full p-2 bg-cielo rounded-md font-bold text-azul hover:bg-blue-300">
+                Agendar
+            </button>
+        </div>
+
+        <!-- Contenedor para el mensaje -->
+        <div id="mensaje" class="text-center text-green-600 font-bold mt-4 hidden">
+            ¡Cita agendada correctamente! ✅
+        </div>
+
+    </div>
+</div>
+</section>
+</form>
+
+<script>
+document.getElementById("formulario").addEventListener("submit", function(e){
+  e.preventDefault();
+
+  const url = "https://script.google.com/macros/s/AKfycbzNH7UJgxf8eozd1qnO2NHUMPPxa4kRY8uFjpsNwDHiDJkEFGmxPC4LjiVU1IS1H9vePg/exec";
+  const mensaje = document.getElementById("mensaje");
+
+  fetch(url, {
+    method: "POST",
+    body: new FormData(this)
+  })
+  .then(response => response.text())
+  .then(data => {
+    // Mostrar mensaje bonito
+    mensaje.classList.remove("hidden");
+
+    // Después de 2 segundos, redirigir a Dolencias.html
+    setTimeout(() => {
+      window.location.href = "Historial_medico.html";
+    }, 2000);
+  })
+  .catch(error => {
+    alert("Error al enviar datos");
+    console.error(error);
+  });
+});
+</script>
+        <!-- Footer -->
+        <footer id="contacto" class="bg-estructura text-cielo py-6 mt-12">
+            <div class="container mx-auto text-center">
+                <p>&copy; 2026 Hospital Juárez. Todos los derechos reservados.</p>
+                <p class="mt-2">Tel: (55) 1234-5678 | Email: contacto@hospitaljuarez.mx</p>
+            </div>
+        </footer>
+
+       
+    </body>
+</html>

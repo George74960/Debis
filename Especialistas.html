@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Especialistas - Hospital Juárez</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+  </head>
+  <body class="min-h-screen bg-gray-100 font-[Poppins]">
+
+    <!-- Fondo -->
+<div class="fixed inset-0 bg-cover bg-center"
+     style="background-image: url('https://copilot.microsoft.com/th/id/BCO.dee41c98-5351-40ca-beec-9158bf406ff4.png');">
+</div>
+
+<!-- Capa oscura encima -->
+<div class="fixed inset-0 bg-black/65"></div>
+
+    <!-- Contenedor -->
+    <div class="relative z-10 bg-white bg-opacity-90 shadow-lg rounded-lg p-8 max-w-3xl mx-auto mt-20 max-h-[700px] overflow-y-auto">
+      <h2 class="text-center text-3xl font-bold text-[#4a7c59] mb-6">Especialistas del Hospital General</h2>
+
+      <!-- Lista de especialistas -->
+      <div class="grid gap-4">
+        <!-- Especialista 1 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dr. Juan Pérez"
+             data-especialidad="Medicina Interna"
+             data-hospital="Hospital General Juárez"
+             data-info="Experto en enfermedades internas y manejo de pacientes crónicos."
+             data-foto="https://cdn-icons-png.flaticon.com/512/387/387561.png">
+          <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png" alt="Doctor" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dr. Juan Pérez</h3>
+            <p class="text-sm text-[#4a7c59]">Medicina Interna</p>
+          </div>
+        </div>
+
+        <!-- Especialista 2 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dra. María López"
+             data-especialidad="Pediatría"
+             data-hospital="Hospital General Juárez"
+             data-info="Atiende a niños y adolescentes, especializada en nutrición infantil."
+             data-foto="doctor.png">
+          <img src="doctor.png" alt="Doctora" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dra. María López</h3>
+            <p class="text-sm text-[#4a7c59]">Pediatría</p>
+          </div>
+        </div>
+
+        <!-- Especialista 3 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dr. Pérez Pérez"
+             data-especialidad="Cardiología"
+             data-hospital="Hospital General Juárez"
+             data-info="Especialista en prevención y tratamiento de enfermedades cardíacas."
+             data-foto="https://cdn-icons-png.flaticon.com/512/387/387561.png">
+          <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png" alt="Doctor" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dr. Pérez Pérez</h3>
+            <p class="text-sm text-[#4a7c59]">Cardiología</p>
+          </div>
+        </div>
+
+        <!-- Especialista 4 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dra. Guadalupe Lomeli"
+             data-especialidad="Ginecología"
+             data-hospital="Hospital General Juárez"
+             data-info="Experta en salud femenina y cuidado prenatal."
+             data-foto="doctor.png">
+          <img src="doctor.png" alt="Doctora" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dra. Guadalupe Lomeli</h3>
+            <p class="text-sm text-[#4a7c59]">Ginecología</p>
+          </div>
+        </div>
+
+              <!-- Especialista 5 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dr. Claudio Hipoflesis"
+             data-especialidad="Endocrinología"
+             data-hospital="Hospital General Juárez"
+             data-info="Tratamiento de enfermedades hormonales y metabólicas."
+             data-foto="https://cdn-icons-png.flaticon.com/512/387/387561.png">
+          <img src="https://cdn-icons-png.flaticon.com/512/387/387561.png" alt="Doctor" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dr. Claudio Hipoflesis</h3>
+            <p class="text-sm text-[#4a7c59]">Endocrinología</p>
+          </div>
+        </div>
+
+        <!-- Especialista 6 -->
+        <div class="flex items-center gap-4 border rounded-md p-4 bg-[#f9f6f1] shadow-sm hover:bg-[#f1ede8] cursor-pointer especialista"
+             data-nombre="Dra. Romina Stromvery"
+             data-especialidad="Urología"
+             data-hospital="Hospital General Juárez"
+             data-info="Tratamiento de enfermedades del sistema urinario."
+             data-foto="doctor.png">
+          <img src="doctor.png" alt="Doctora" class="w-16 h-16 rounded-full" />
+          <div>
+            <h3 class="text-xl font-semibold text-[#2f2f2f]">Dra. Romina Stromvery</h3>
+            <p class="text-sm text-[#4a7c59]">Urología</p>
+          </div>
+        </div>
+
+        <!-- Aquí puedes seguir agregando más especialistas -->
+
+      </div> <!-- fin de grid -->
+    </div> <!-- fin de contenedor -->
+
+   <!-- Modal (FUERA del contenedor con scroll) -->
+<div id="modal" class="fixed inset-0 bg-black bg-opacity-60 flex items-center justify-center hidden z-50">
+  <div class="bg-white p-6 rounded-xl max-w-md w-full shadow-2xl transform transition-all">
+
+    <img id="modal-foto" src="" alt="Especialista" class="w-28 h-28 mx-auto rounded-full mb-4 shadow-md" />
+
+    <h3 id="modal-nombre" class="text-xl font-bold text-center mb-1"></h3>
+    <p id="modal-especialidad" class="text-[#4a7c59] text-center mb-1"></p>
+    <p id="modal-hospital" class="text-gray-500 text-center mb-3"></p>
+    <p id="modal-info" class="text-gray-700 text-center mb-4"></p>
+
+    <div class="flex justify-center gap-3">
+      <button id="cerrar-modal" class="px-4 py-2 bg-gray-300 rounded-lg hover:bg-gray-400">
+        Cerrar
+      </button>
+      <a href="index.html" class="px-4 py-2 bg-blue-500 text-white rounded-lg hover:bg-blue-600">
+        Inicio
+      </a>
+    </div>
+
+  </div>
+</div>
+
+    <!-- Script para modal -->
+    <script>
+      const modal = document.getElementById('modal');
+      const nombre = document.getElementById('modal-nombre');
+      const especialidad = document.getElementById('modal-especialidad');
+      const hospital = document.getElementById('modal-hospital');
+      const info = document.getElementById('modal-info');
+      const foto = document.getElementById('modal-foto');
+      const cerrar = document.getElementById('cerrar-modal');
+
+      // Mostrar modal
+      document.querySelectorAll('.especialista').forEach(el => {
+        el.addEventListener('click', () => {
+          nombre.textContent = el.dataset.nombre;
+          especialidad.textContent = el.dataset.especialidad;
+          hospital.textContent = el.dataset.hospital;
+          info.textContent = el.dataset.info;
+          foto.src = el.dataset.foto;
+
+          modal.classList.remove('hidden');
+          setTimeout(() => {
+            modal.querySelector('div').classList.remove('scale-95'); // animación de entrada
+          }, 10);
+        });
+      });
+
+      // Cerrar modal
+      cerrar.addEventListener('click', () => {
+        modal.querySelector('div').classList.add('scale-95'); // animación de salida
+        setTimeout(() => {
+          modal.classList.add('hidden');
+        }, 200);
+      });
+    </script>
+
+  </body>
+</html>

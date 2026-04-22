@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Historial Médico</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Fuente -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&display=swap" rel="stylesheet" />
+</head>
+
+<body class="min-h-screen font-[Poppins]">
+
+  <!-- Fondo -->
+  <div class="fixed inset-0 bg-cover bg-center"
+       style="background-image: url('https://copilot.microsoft.com/th/id/BCO.3610da4b-aea0-4799-8368-07c4e52cb03d.png');"></div>
+
+  <!-- Contenedor -->
+  <div class="relative z-10 bg-white/90 shadow-lg rounded-lg p-8 max-w-3xl mx-auto mt-20">
+
+    <h2 class="text-center text-3xl font-bold text-[#2f4a7c] mb-6">
+      Historial Médico del Paciente
+    </h2>
+
+    <form id="historialForm"
+          action="https://script.google.com/macros/s/AKfycbzNxsGECTE_GFP8DxBJ5YLtnLYwVIlvRHSpuRuZw9F3aRPsLMMU7nJlFlTrBmgcbrUa/exec"
+          method="post"
+          class="space-y-6">
+
+      <!-- Datos -->
+      <details open class="mb-4">
+        <summary class="cursor-pointer font-semibold text-lg">Datos Generales</summary>
+
+        <div class="mt-2 space-y-2">
+          <input type="text" id="nombre" name="nombre" required placeholder="Nombre"
+                 class="w-full p-2 border rounded"/>
+
+          <input type="number" name="edad" required placeholder="Edad"
+                 class="w-full p-2 border rounded"/>
+
+          <select name="sexo" required class="w-full p-2 border rounded">
+            <option value="">Sexo</option>
+            <option>Masculino</option>
+            <option>Femenino</option>
+          </select>
+        </div>
+      </details>
+
+      <textarea name="alergias" placeholder="Alergias" class="w-full p-2 border rounded"></textarea>
+      <textarea name="antecedentes" placeholder="Antecedentes familiares" class="w-full p-2 border rounded"></textarea>
+      <textarea name="historial" placeholder="Historial médico" class="w-full p-2 border rounded"></textarea>
+      <textarea name="observaciones" placeholder="Observaciones" class="w-full p-2 border rounded"></textarea>
+
+      <!-- Botón enviar -->
+      <button type="submit"
+              class="w-full bg-[#2f4a7c] text-white py-2 rounded hover:bg-[#1f355a]">
+        Enviar
+      </button>
+
+    </form>
+
+    <!-- MENSAJE -->
+    <div id="mensaje" class="hidden text-center mt-6"></div>
+
+  </div>
+
+  <!-- SCRIPT -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+
+      const form = document.getElementById("historialForm");
+      const mensaje = document.getElementById("mensaje");
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const formData = new FormData(form);
+
+        fetch(form.action, {
+          method: "POST",
+          mode: "no-cors",
+          body: formData
+        })
+        .then(() => {
+          const nombre = document.getElementById("nombre").value || "Paciente";
+
+          // Mostrar mensaje bonito
+          mensaje.innerHTML = `
+            <p class="text-green-600 font-bold text-lg">
+              Datos enviados correctamente, ${nombre} ✅
+            </p>
+
+            <a href="index.html"
+               class="inline-block mt-4 bg-gray-300 text-black px-5 py-2 rounded hover:bg-gray-400 transition">
+              ⬅ Volver al inicio
+            </a>
+          `;
+
+          mensaje.classList.remove("hidden");
+
+          // Limpiar formulario
+          form.reset();
+        })
+        .catch((err) => {
+          console.error(err);
+          mensaje.innerHTML = `
+            <p class="text-red-600 font-bold">
+              Error al enviar los datos ❌
+            </p>
+          `;
+          mensaje.classList.remove("hidden");
+        });
+
+      });
+
+    });
+  </script>
+
+</body>
+</html>
